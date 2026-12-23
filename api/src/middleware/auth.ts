@@ -97,18 +97,23 @@ interface JWKSResponse {
 
 let cachedJwks: { keys: JWK[]; fetchedAt: number } | null = null;
 const JWKS_CACHE_TTL_MS = 60 * 60 * 1000;
+// Floor between forced refreshes, so tokens with made-up key IDs cannot make
+// the Worker refetch the key set on every request.
+const JWKS_MIN_REFRESH_MS = 60 * 1000;
 
-async function getJwks(teamDomain: string): Promise<JWK[]> {
-  if (cachedJwks && Date.now() - cachedJwks.fetchedAt < JWKS_CACHE_TTL_MS) {
-    return cachedJwks.keys;
+async function getJwks(teamDomain: string, forceRefresh = false): Promise<JWK[]> {
+  if (cachedJwks) {
+    const age = Date.now() - cachedJwks.fetchedAt;
+    const fresh = forceRefresh ? age < JWKS_MIN_REFRESH_MS : age < JWKS_CACHE_TTL_MS;
+    if (fresh) return cachedJwks.keys;
   }
-  
+
   const certsUrl = `https://${teamDomain}.cloudflareaccess.com/cdn-cgi/access/certs`;
   const response = await fetch(certsUrl);
   if (!response.ok) {
     throw new Error(`Failed to fetch JWKS: ${response.status}`);
   }
-  
+
   const jwks = await response.json() as JWKSResponse;
   cachedJwks = { keys: jwks.keys, fetchedAt: Date.now() };
   return jwks.keys;
@@ -136,61 +141,61 @@ function decodeJwtPayload(part: string): Record<string, unknown> | null {
   }
 }
 
+// Verifies a Cloudflare Access JWT. Fails closed: a token is accepted only if
+// its RS256 signature checks out against the team's published keys AND its
+// issuer, audience and expiry match this Access application. Anything else,
+// including a failure to fetch the keys, is a rejection.
 async function verifyCfAccessJwt(
   token: string,
   teamDomain: string,
   aud?: string
 ): Promise<{ email: string; userId: string } | null> {
+  // Without both values a token cannot be tied to this Access application.
+  if (!teamDomain || !aud) return null;
+
   try {
     const parts = token.split('.');
     if (parts.length !== 3) return null;
-    
-    const headerJson = decodeJwtPayload(parts[0]);
+
+    const header = decodeJwtPayload(parts[0]);
     const payload = decodeJwtPayload(parts[1]);
-    if (!payload) return null;
-    
-    if (payload.exp && (payload.exp as number) * 1000 < Date.now()) {
-      return null;
+    if (!header || !payload) return null;
+
+    if (header.alg !== 'RS256') return null;
+    const kid = header.kid;
+    if (typeof kid !== 'string' || !kid) return null;
+
+    let matchingKey = (await getJwks(teamDomain)).find((k) => k.kid === kid);
+    if (!matchingKey) {
+      // Access rotates its signing keys; refetch once before giving up.
+      matchingKey = (await getJwks(teamDomain, true)).find((k) => k.kid === kid);
     }
-    
-    if (aud && payload.aud) {
-      const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
-      if (!audiences.includes(aud)) {
-        return null;
-      }
-    }
-    
-    if (teamDomain && headerJson?.kid) {
-      try {
-        const keys = await getJwks(teamDomain);
-        const matchingKey = keys.find(k => k.kid === headerJson.kid);
-        
-        if (matchingKey) {
-          const cryptoKey = await importJwk(matchingKey);
-          const signatureBytes = base64UrlDecode(parts[2]);
-          const dataBytes = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
-          
-          const valid = await crypto.subtle.verify(
-            'RSASSA-PKCS1-v1_5',
-            cryptoKey,
-            signatureBytes,
-            dataBytes
-          );
-          
-          if (!valid) return null;
-        }
-      } catch {
-        // JWKS verification failed - fall through to basic decode for dev/test tokens
-      }
-    }
-    
-    if (!payload.email || !payload.sub) return null;
-    
-    return {
-      email: payload.email as string,
-      userId: payload.sub as string
-    };
-  } catch {
+    if (!matchingKey) return null;
+
+    const cryptoKey = await importJwk(matchingKey);
+    const valid = await crypto.subtle.verify(
+      'RSASSA-PKCS1-v1_5',
+      cryptoKey,
+      base64UrlDecode(parts[2]),
+      new TextEncoder().encode(`${parts[0]}.${parts[1]}`)
+    );
+    if (!valid) return null;
+
+    const nowSeconds = Date.now() / 1000;
+    if (typeof payload.exp !== 'number' || payload.exp <= nowSeconds) return null;
+    if (typeof payload.nbf === 'number' && payload.nbf > nowSeconds + 60) return null;
+
+    if (payload.iss !== `https://${teamDomain}.cloudflareaccess.com`) return null;
+
+    const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
+    if (!audiences.includes(aud)) return null;
+
+    if (typeof payload.email !== 'string' || !payload.email) return null;
+    if (typeof payload.sub !== 'string' || !payload.sub) return null;
+
+    return { email: payload.email, userId: payload.sub };
+  } catch (err) {
+    console.error('CF Access JWT verification failed:', err instanceof Error ? err.message : err);
     return null;
   }
 }
