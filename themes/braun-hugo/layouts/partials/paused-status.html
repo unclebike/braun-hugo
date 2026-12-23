@@ -377,10 +377,10 @@ function ubBuildBurst(N, rO, rI) {
     <div class="ub-paused-eyebrow">Uncle Bike is out riding</div>
     <h2 id="ub-paused-title">The booking calendar's off the road for a bit.</h2>
     <p>
-      I'm out delivering the <strong>{{ $projectTitle }}</strong> — 74 signs across five colour-coded loops, built so riders can explore the backroads without a phone, a map, or a plan. <a href="{{ $projectUrl }}">Read the story →</a>
+      The <strong>{{ $projectTitle }}</strong> signs are up: 111 of them on six colour-coded loops, so riders can explore the backroads without a phone, a map, or a plan. <a href="{{ $projectUrl }}">Read the story →</a>
     </p>
     <p>
-      Poke around the site all you like. Bookings for new clients are paused while this is in the ground — but if we've worked together before, I'd still love to hear from you.
+      Poke around the site all you like. Bookings for new clients are still paused, but if we've worked together before, I'd still love to hear from you.
     </p>
 
     <div class="ub-paused-actions">
@@ -394,7 +394,7 @@ function ubBuildBurst(N, rO, rI) {
 
     <div class="ub-paused-phone-reveal" id="ub-paused-phone-reveal" aria-live="polite">
       <a href="sms:{{ $phoneIntl }}">Text {{ $phoneDisplay }}</a>
-      <small>Text only, please — I'll get back to you between sign installs.</small>
+      <small>Text only, please. I'll get back to you when I can.</small>
     </div>
 
     <form class="ub-paused-waitlist" id="ub-paused-waitlist">
@@ -479,13 +479,13 @@ function ubBuildBurst(N, rO, rI) {
       '<div class="ub-paused-eyebrow">Uncle Bike is out riding</div>' +
       '<h3 style="margin:0 0 1rem;font-size:2rem;line-height:1.25;">The message line is paused for a bit.</h3>' +
       '<p style="font-size:1.55rem;line-height:1.55;margin:0 0 1.4rem;color:var(--secondary-text-color);">' +
-        "I'm out delivering the <strong>" + {{ $projectTitle | jsonify }} + "</strong> project — so I'm not taking new messages through this form for the moment. " +
-        '<a href="' + {{ $projectUrl | jsonify }} + '">Read the story →</a>' +
+        "The <strong>" + {{ $projectTitle }} + "</strong> signs are up, but new bookings are still paused, so I'm not taking messages through this form for the moment. " +
+        '<a href="' + {{ $projectUrl }} + '">Read the story →</a>' +
       '</p>' +
       '<button type="button" class="ub-paused-btn ub-paused-btn-primary" id="ub-contact-gate-returning" style="width:100%;margin-bottom:0.8rem;">I\u2019ve worked with Uncle Bike before</button>' +
       '<div class="ub-paused-phone-reveal" id="ub-contact-gate-phone">' +
-        '<a href="sms:' + {{ .Site.Params.paused_phone_intl | jsonify }} + '">Text ' + {{ $phoneDisplay | jsonify }} + '</a>' +
-        "<small>Text only, please — I'll get back to you between sign installs.</small>" +
+        '<a href="sms:' + {{ .Site.Params.paused_phone_intl }} + '">Text ' + {{ $phoneDisplay }} + '</a>' +
+        "<small>Text only, please. I'll get back to you when I can.</small>" +
       '</div>' +
       '<div style="margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--divider-color,#eee);">' +
         '<label for="ub-contact-gate-email" style="display:block;font-size:1.3rem;font-weight:600;margin-bottom:0.6rem;">Tell me when bookings reopen</label>' +
@@ -496,7 +496,7 @@ function ubBuildBurst(N, rO, rI) {
         '<div class="ub-paused-waitlist-msg" id="ub-contact-gate-msg" role="status"></div>' +
       '</div>' +
       '<div class="ub-paused-funder" style="margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--divider-color,#eee);font-size:1.15rem;color:var(--tertiary-text-color,#888);line-height:1.5;">' +
-        {{ $funder | jsonify }} +
+        {{ $funder }} +
       '</div>';
     contactForm.parentNode.insertBefore(gate, contactForm);
     contactForm.style.display = 'none';
@@ -530,7 +530,7 @@ function ubBuildBurst(N, rO, rI) {
           document.getElementById('ub-contact-gate-email').value = '';
         })
         .catch(function() {
-          m.textContent = "Hmm, that didn't send. Try texting " + {{ $phoneDisplay | jsonify }} + " instead.";
+          m.textContent = "Hmm, that didn't send. Try texting " + {{ $phoneDisplay }} + " instead.";
           m.className = 'ub-paused-waitlist-msg is-err';
         })
         .then(function() { btn.disabled = false; });
@@ -561,7 +561,7 @@ function ubBuildBurst(N, rO, rI) {
         input.value = '';
       })
       .catch(function() {
-        msg.textContent = "Hmm, that didn't send. Try texting " + {{ $phoneDisplay | jsonify }} + " instead.";
+        msg.textContent = "Hmm, that didn't send. Try texting " + {{ $phoneDisplay }} + " instead.";
         msg.className = 'ub-paused-waitlist-msg is-err';
       })
       .then(function() { submit.disabled = false; });

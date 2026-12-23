@@ -1,19 +1,19 @@
 ---
 title: "What Uncle Bike is up to right now"
-date: "2026-04-22T00:00:00.000Z"
+date: "2026-12-23T00:00:00.000Z"
 draft: false
-description: "Uncle Bike is out delivering the Tyendinaga Township cycling wayfinding project — 74 signs across five colour-coded loops, funded by the Ontario Trillium Foundation."
+description: "The Tyendinaga cycling signs are up: 111 signs on six loops. Here's that, and what else Uncle Bike is working on this winter."
 ---
 
-<p class="currently-lead">Uncle Bike hasn't gone anywhere — he's just out doing cycling work of a different shape for a little while. Here's what's on the road.</p>
+<p class="currently-lead">The signs are in the ground. Here's how that turned out, and what's on the bench this winter.</p>
 
-## The Tyendinaga Cycling Wayfinding Project
+## The Tyendinaga signs are up
 
-Tyendinaga Township is getting a purpose-built cycling wayfinding network: **74 signs across five colour-coded loop routes**, from a quick 14 km spin to a full-day 49 km ride through some of the quietest roads in the Bay of Quinte region. Every intersection is signed. Every turn is confirmed. Pick a colour and ride.
+Tyendinaga Township now has **111 cycling signs on six colour-coded loops**, from a quick 14 km spin to a full-day 49 km ride. Every loop starts and finishes at the Township Rec Hall. No app, no data connection, no charged battery. Pick a colour and ride.
 
-It's one of the first dedicated cycling wayfinding networks in the region — cycling tourism infrastructure built for real riders who want to explore without needing an app or a local guide. No data connection. No charged battery. Just signs, roads, and your bike.
+The routes are on the [Tyendinaga cycling guide](https://hastings.bike/tyendinaga/).
 
-### The five loops
+### The six loops
 
 <div class="currently-map-trigger">
   <button type="button" id="ub-map-open" class="button button-primary">
@@ -134,34 +134,28 @@ It's one of the first dedicated cycling wayfinding networks in the region — cy
 })();
 </script>
 
-| Route | Distance | Feel |
+| Loop | Distance | Climb |
 |---|---|---|
-| Lonsdale Station | 13.7 km | Easy, welcoming |
-| Weese | 20.5 km | Comfortable morning |
-| Lonsdale | 27.6 km | Explore the network |
-| Power | 30.2 km | Go deeper |
-| Naphan | 48.7 km | The full commitment |
+| Lonsdale Station | 14.1 km | 79 m |
+| Weese | 20.9 km | 130 m |
+| Lonsdale | 28.0 km | 198 m |
+| Power | 30.6 km | 180 m |
+| Whalen | 34.0 km | 195 m |
+| Naphan | 49.1 km | 360 m |
 
-Warmer colours on the map for easy rides, cooler colours for longer ones. You can read the commitment level right off the sign.
+## On the bench this winter
 
-### By the numbers
+- **[BOQ.BIKE](https://bayofquinte.bike/):** planning the 2027 rides and races. The club is free, and members hear about them first.
+- **[2000 Days](https://2000days.unclebike.xyz/):** a baby journal you talk to, thirty seconds at a time. It's on the App Store, and I'm still working on it most days.
+- **[Album of Mine](https://albumofmine.com/):** albums released as their own app. The first one, from Ten Kills the Pack, is out now.
+- **[Hexgen](https://hexgen.unclebike.xyz/):** a hexagon puzzle game. Free in your browser, with iPhone, iPad and Apple TV versions on the way.
 
-- **74** signs across the township
-- **5** colour-coded loop routes
-- **140+ km** of signed cycling roads
-- **15** different township roads covered
-- Every route a loop — no out-and-backs, no guessing how to get home
+## If you're looking to book
 
----
+**New fitting and service bookings are still paused.** Leave your email in the "notify me" form and I'll tell you when they reopen.
 
-## What this means for Uncle Bike clients
-
-While this project is in the ground, I'm **not booking new fitting or service clients**. I'll be back in the shop with open booking as soon as the signs are up and the network is live.
-
-**If we've worked together before**, I'd still love to hear from you — tap the sticker in the corner of any page for my text line, or click any "Book" button on the site and we'll connect there.
-
-**If you're new to Uncle Bike**, poke around, and drop your email into the "notify me" form and I'll let you know the moment bookings reopen. Thanks for waiting.
+**If we've worked together before**, I'd love to hear from you. Tap the sticker in the corner of any page for my text line.
 
 ---
 
-<p class="currently-funder">This project is funded by an Ontario Trillium Foundation Seed Grant and delivered through Explore Hastings County in partnership with Tyendinaga Township. The Ontario Trillium Foundation is an agency of the Government of Ontario.</p>
+<p class="currently-funder">The Tyendinaga wayfinding project is funded by an Ontario Trillium Foundation Seed Grant and delivered through Explore Hastings County in partnership with Tyendinaga Township. The Ontario Trillium Foundation is an agency of the Government of Ontario.</p>
