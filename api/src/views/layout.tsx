@@ -1155,7 +1155,7 @@ document.addEventListener('click', function(e) {
                .grid-masonry > [data-cols="3"] p { -webkit-line-clamp: 2; }
                            }
               [data-task-card] { display: flex; flex-direction: row; align-items: center; gap: 8px; }
-              .task-chk { flex: none; padding-top: 2px; }
+              .task-chk { flex: none; padding-top: 2px; cursor: pointer; }
               .task-content { flex: 1; min-width: 0; }
               .task-meta { flex: none; display: flex; align-items: center; padding-left: 4px; }
               .task-datetime { display: flex; flex-direction: column; gap: 1px; text-align: right; }
@@ -1724,7 +1724,97 @@ document.addEventListener('click', function(e) {
           @media (min-width: 1024px) { .job-content-wrap { padding: calc(32px + var(--safe-top)) 32px calc(32px + var(--safe-bottom)) 32px; } }
           .job-cp-top { padding: 14px 16px; }
           @media (max-width: 768px) {
-            .job-cp-top { padding: 40px 16px 14px calc(56px + var(--safe-left)); }
+            .job-cp-top { padding: 40px 16px 14px calc(56px + var(--safe-left)); flex-wrap: wrap; row-gap: 10px; }
+            /* Call / email / profile get their own row so the customer name keeps its width. */
+            .job-cp-top > div:last-child { flex: 1 0 100%; }
+            .job-cp-top > div:last-child > a { flex: 1; }
+          }
+        </style>`}
+        {html`<style>
+          /* Touch sizing. The root font size is 10px, so Franken UI and Tailwind rem
+             sizes render at 62.5%: buttons come out 20-28px tall and form fields at
+             10-15px text, which makes iOS Safari zoom the page on focus. Below the
+             desktop breakpoint, and on any touch screen, every control gets a 44px
+             target and every text field 16px text. Keep this block last. */
+          @media (max-width: 1023px), (pointer: coarse) {
+            /* :not([hidden]) is there for specificity: it has to beat the
+               !important .text-xs / .text-sm utilities above. */
+            input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+            select:not([hidden]),
+            textarea:not([hidden]) {
+              font-size: 16px !important;
+              line-height: 1.3 !important;
+              min-height: 44px;
+              min-width: 0;
+            }
+            input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]),
+            select:not([hidden]) {
+              padding-top: 0;
+              padding-bottom: 0;
+            }
+
+            button,
+            .uk-btn,
+            .delete-btn,
+            summary {
+              min-height: 44px;
+            }
+            .uk-btn,
+            .delete-btn {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              min-width: 44px;
+              padding-left: 14px;
+              padding-right: 14px;
+            }
+            .uk-btn-sm,
+            .delete-btn { font-size: var(--text-footnote) !important; }
+
+            /* Checkboxes and switches are sized in rem too: draw them at full size
+               and let the label that wraps them carry the 44px target. */
+            .uk-checkbox { width: 24px !important; height: 24px !important; flex: none; }
+            .uk-toggle-switch { zoom: 1.6; flex: none; }
+            label:has(> input[type="checkbox"]),
+            label:has(> input[type="radio"]) {
+              min-height: 44px;
+              display: flex;
+              align-items: center;
+            }
+            label.task-chk { min-width: 44px; justify-content: center; padding-top: 0; }
+
+            .sidebar-nav > li > a,
+            .admin-theme-toggle { min-height: 44px; display: flex; align-items: center; }
+
+            /* Icon-only links, and phone and email links, become 44px targets. */
+            a:has(> svg:only-child),
+            a[href^="tel:"],
+            a[href^="mailto:"] {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              min-width: 44px;
+              min-height: 44px;
+            }
+            /* List-card titles truncate, so they clip a pseudo-element: grow the
+               link's own box and pull the layout back with a negative margin. */
+            a.uk-link.block { padding-top: 17px; padding-bottom: 7px; margin-top: -17px; margin-bottom: -7px; }
+            /* Every other text link keeps its size; the tappable area grows to
+               44px. :where() keeps specificity at zero so .absolute/.fixed win. */
+            :where(#page-content) a:where(:not(.uk-btn)) { position: relative; }
+            :where(#page-content) a:where(:not(.uk-btn))::after {
+              content: "";
+              position: absolute;
+              left: 50%;
+              top: 50%;
+              width: 100%;
+              height: 100%;
+              min-width: 44px;
+              min-height: 44px;
+              transform: translate(-50%, -50%);
+            }
+
+            .leaflet-touch .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
           }
         </style>`}
       </head>
@@ -2002,7 +2092,7 @@ document.addEventListener('click', function(e) {
   }
   var card = e.target && e.target.closest && e.target.closest('[data-task-card]');
   if (!card) { closeAllTaskActions(); return; }
-  if (e.target.closest && e.target.closest('input')) return;
+  if (e.target.closest && e.target.closest('input, .task-chk')) return;
   var isActive = card.hasAttribute('data-active');
   closeAllTaskActions();
   if (!isActive) card.setAttribute('data-active', '1');

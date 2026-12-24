@@ -111,13 +111,13 @@ export const ProviderDetailPage = ({ member, weeklyHours, dateOverrides, skills,
                     const row = hourMap.get(day);
                     const enabled = Boolean(row);
                     return (
-                      <div class="grid grid-cols-[60px_1fr_1fr_auto] items-center gap-3" key={label}>
+                      <div class="grid grid-cols-[44px_1fr_1fr_44px] sm:grid-cols-[60px_1fr_1fr_auto] items-center gap-3" key={label}>
                         <span class="text-sm text-muted-foreground">{label}</span>
                         <input type="time" name={`day_${day}_start`} class="uk-input" value={row?.start_time || '09:00'} />
                         <input type="time" name={`day_${day}_end`} class="uk-input" value={row?.end_time || '17:00'} />
-                        <label class="flex items-center gap-2 text-sm">
-                          <input type="checkbox" name={`day_${day}_enabled`} class="uk-checkbox" checked={enabled} />
-                          Enabled
+                        <label class="flex items-center justify-center gap-2 text-sm">
+                          <input type="checkbox" name={`day_${day}_enabled`} class="uk-checkbox" checked={enabled} aria-label={`${label} enabled`} />
+                          <span class="hidden sm:inline">Enabled</span>
                         </label>
                       </div>
                     );

@@ -232,13 +232,13 @@ export const TerritoryDetailPage = ({ territory, services, providers, isNew }: T
                     {HOURS.map((d) => {
                       const row = operatingHours[d.key] || null;
                       return (
-                        <div class="grid grid-cols-[60px_1fr_1fr_auto] gap-3 items-center" key={d.key}>
+                        <div class="grid grid-cols-[44px_1fr_1fr_44px] sm:grid-cols-[60px_1fr_1fr_auto] gap-3 items-center" key={d.key}>
                           <span class="text-sm text-muted-foreground">{d.label}</span>
                           <input type="time" name={`${d.key}_start`} class="uk-input" value={row?.start || '09:00'} />
                           <input type="time" name={`${d.key}_end`} class="uk-input" value={row?.end || '17:00'} />
-                          <label class="flex items-center gap-2 text-sm">
-                            <input type="checkbox" name={`${d.key}_enabled`} class="uk-checkbox" checked={Boolean(row)} />
-                            Enabled
+                          <label class="flex items-center justify-center gap-2 text-sm">
+                            <input type="checkbox" name={`${d.key}_enabled`} class="uk-checkbox" checked={Boolean(row)} aria-label={`${d.label} enabled`} />
+                            <span class="hidden sm:inline">Enabled</span>
                           </label>
                         </div>
                       );

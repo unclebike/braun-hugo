@@ -56,10 +56,10 @@ export const SmsSettingsPage = ({ config, templates, stats }: Props) => (
               <label class="text-sm font-medium" for="twilio-phone">Phone Number (E.164)</label>
               <input type="tel" name="phone_number" id="twilio-phone" class="uk-input" value={config?.phoneNumber || ''} placeholder="+18005551234" autocomplete="tel" inputmode="tel" />
             </div>
-            <div class="flex items-center gap-2">
+            <label for="twilio-enabled" class="flex items-center gap-2 text-sm">
               <input type="checkbox" name="enabled" id="twilio-enabled" value="1" checked={!!config?.enabled} class="uk-checkbox" />
-              <label for="twilio-enabled" class="text-sm">Enable SMS sending</label>
-            </div>
+              Enable SMS sending
+            </label>
             <div>
               <button type="submit" class="uk-btn uk-btn-primary uk-btn-sm">Save Twilio Config</button>
             </div>
@@ -108,7 +108,7 @@ export const SmsSettingsPage = ({ config, templates, stats }: Props) => (
               >
                 <div class="flex items-start justify-between gap-2">
                   <label class="text-sm font-medium leading-tight" for={`tpl-body-${tpl.id}`}>{tpl.label}</label>
-                  <div class="flex items-center gap-1.5 shrink-0">
+                  <label class="flex items-center gap-1.5 shrink-0 normal-case">
                     <input
                       type="checkbox"
                       name="is_active"
@@ -117,7 +117,7 @@ export const SmsSettingsPage = ({ config, templates, stats }: Props) => (
                       class="uk-checkbox"
                     />
                     <span class="text-xs text-muted-foreground">{tpl.event_type}</span>
-                  </div>
+                  </label>
                 </div>
                 <textarea
                   name="body_template"

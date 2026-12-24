@@ -144,7 +144,7 @@ export const NotesList = ({
               <div class="task-meta">
                 <span class="task-date">{new Date(note.timestamp).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' })}</span>
               </div>
-              <div class="task-chk">
+              <label class="task-chk">
                 <input
                   type="checkbox"
                   class="uk-checkbox w-6 h-6 rounded-md border-2"
@@ -155,7 +155,7 @@ export const NotesList = ({
                   hx-select={`#${listId} > *`}
                   hx-swap="innerHTML"
                 />
-              </div>
+              </label>
               <div class="task-content">
                 <div class="flex items-center gap-1.5 min-w-0">
                   <p class={`task-txt text-xs leading-snug font-medium ${note.completed ? 'line-through text-muted-foreground' : 'text-foreground'}`}>{note.text}</p>
